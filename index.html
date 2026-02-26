@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tague Connaissance - Plateforme Éducative </title>
+    <link rel="stylesheet" href="Tague Con.css">
+</head>
+<body>
+
+
+    <!-- Navigation -->
+    <header id="mainHeader">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">TC</div>
+                Tague Connaissance
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showSection('home')">Accueil</a>
+                <a href="#" onclick="showSection('courses')">Cours</a>
+                <a href="#" onclick="showSection('about')">À propos</a>
+                <button class="btn btn-primary" onclick="showSection('login')" id="loginBtn">Connexion</button>
+
+                <button class="btn btn-secondary hidden" onclick="logout()" id="logoutBtn">Déconnexion</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Accueil avec AI Search -->
+        <section id="home" class="section">
+            <div class="hero">
+                <h1>Tague Connaissance</h1>
+                <p>Apprenez avec l'IA. Accédez aux meilleurs cours YouTube sélectionnés par notre intelligence artificielle.</p>
+                
+                <!-- AI Search Bar -->
+                <div class="ai-search-container animate-fade-in">
+                    <div class="ai-search-title">
+                        <span>🤖</span>
+
+                        <span>Assistant IA de Recherche</span>
+                        <span class="ai-badge">Powered by AI</span>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1rem;">
+                        Décrivez ce que vous voulez apprendre, notre IA trouve les meilleures vidéos éducatives pour vous.
+                    </p>
+                    
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="aiSearchInput" 
+                               placeholder="Ex: 'Je veux apprendre Python pour débutants' ou 'Cours de marketing digital'"
+                               onkeypress="if(event.key==='Enter') performAISearch()">
+                        <button class="search-btn" onclick="performAISearch()">🔍</button>
+                    </div>
+                    
+                    <div class="ai-suggestions">
+                        <span class="ai-chip" onclick="quickSearch('Programmation Python')">🐍 Python</span>
+                        <span class="ai-chip" onclick="quickSearch('Marketing Digital')">📱 Marketing</span>
+                        <span class="ai-chip" onclick="quickSearch('Design Graphique')">🎨 Design</span>
+                        <span class="ai-chip" onclick="quickSearch('Développement Web')">💻 Web Dev</span>
+                        <span class="ai-chip" onclick="quickSearch('Data Science')">📊 Data Science</span>
+
+                        <span class="ai-chip" onclick="quickSearch('Langues étrangères')">🌍 Langues</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Results Section -->
+            <div id="aiResults" class="container hidden">
+                <div style="background: white; border-radius: 16px; padding: 2rem; margin-top: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="color: var(--dark); display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🎯</span>
+                            <span>Résultats  - Meilleurs Cours Sélectionnés</span>
+                        </h2>
+                        <span id="searchQuery" style="color: #6b7280; font-style: italic;"></span>
+                    </div>
+                    <div id="aiResultsGrid" class="course-grid">
+                        <!-- Results injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Processing Animation -->
+            <div id="aiProcessing" class="hidden">
+                <div class="ai-processing">
+                    <div class="ai-brain">🧠</div>
+                    <h2 style="color: white; margin-bottom: 1rem;">L'IA analyse votre demande...</h2>
+
+                    <div class="ai-steps">
+                        <div class="ai-step active" id="step1">🔍 Analyse de l'intention d'apprentissage</div>
+                        <div class="ai-step" id="step2">🌐 Recherche sur YouTube Education</div>
+                        <div class="ai-step" id="step3">⭐ Évaluation de la qualité pédagogique</div>
+                        <div class="ai-step" id="step4">🎯 Sélection des meilleurs contenus</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="stats-grid" style="max-width: 800px; margin: 0 auto;">
+                    <div class="stat-card">
+
+                        <h3>10K+</h3>
+                        <p>Vidéos Indexées</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--secondary), #db2777);">
+                        <h3>98%</h3>
+                        <p>Précision IA</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--success), #059669);">
+                        <h3>500+</h3>
+                        <p>Cours Disponibles</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Connexion -->
+        <section id="login" class="section hidden">
+            <div class="card animate-fade-in">
+                <h2>Connexion</h2>
+                <div class="success-message" id="loginSuccess"></div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email ou Téléphone</label>
+                        <input type="text" id="loginEmail" required placeholder="exemple@email.com ou 509XXXXXXXX">
+                        <span class="error-message" id="loginEmailError">Identifiants incorrects</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="loginPassword" required placeholder="Votre mot de passe">
+                        <span class="error-message" id="loginPasswordError">Mot de passe incorrect</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Se Connecter</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Pas encore de compte ? <a href="#" onclick="showSection('register')" style="color: var(--primary);">S'inscrire</a>
+                </p>
+                <div class="security-badge">
+                    <span>🔒</span>
+                    <span>Connexion sécurisée 256-bit</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section Inscription -->
+        <section id="register" class="section hidden">
+            <div class="card animate-fade-in">
+                <h2>Créer un Compte</h2>
+                <div class="success-message" id="registerSuccess"></div>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Nom Complet</label>
+                        <input type="text" id="regName" required placeholder="Jean Pierre">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" required placeholder="jean@exemple.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" id="regPhone" required placeholder="509XXXXXXXX" pattern="[0-9]{10,11}">
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="regPassword" required placeholder="Minimum 8 caractères" minlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirmer le mot de passe</label>
+                        <input type="password" id="regConfirmPassword" required placeholder="Répétez le mot de passe">
+                        <span class="error-message" id="passwordMatchError">Les mots de passe ne correspondent pas</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Créer mon compte</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Déjà un compte ? <a href="#" onclick="showSection('login')" style="color: var(--primary);">Se connecter</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Section Paiement - MODIFIÉ: 250 Gourdes -->
+
+        <section id="payment" class="section hidden">
+            <div class="card animate-fade-in" style="max-width: 600px;">
+                <h2>Activation Abonnement Mensuel</h2>
+                <p style="text-align: center; color: #6b7280; margin-bottom: 1.5rem;">
+                    Accédez à l'IA de recherche et tous les cours premium avec un abonnement mensuel
+                </p>
+                
+                <div style="text-align: center; margin: 2rem 0;">
+                    <span class="price-tag">250 Gourdes <span class="monthly-badge">/mois</span></span>
+                    <p style="color: #6b7280; margin-top: 0.5rem;">Accès illimité à l'IA et tous les cours</p>
+
+                    <ul style="text-align: left; max-width: 300px; margin: 1rem auto; color: #6b7280; font-size: 0.9rem;">
+                        <li>✓ Recherche IA illimitée</li>
+                        <li>✓ Accès à tous les cours YouTube curatés</li>
+                        <li>✓ Nouveaux cours chaque semaine</li>
+                        <li>✓ Certificats de complétion</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; color: var(--dark);">Choisissez votre méthode de paiement :</h3>
+                
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPayment('natcash')" id="natcashOption">
+                        <div style="font-size: 2.5rem;">📱</div>
+                        <h3>Natcash</h3>
+                        <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">Transfert rapide</p>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('moncash')" id="moncashOption">
+                        <div style="font-size: 2.5rem;">💰</div>
+                        <h3>Moncash</h3>
+                        <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">Paiement sécurisé</p>
+                    </div>
+                </div>
+
+                <div id="paymentDetails" class="hidden">
+                    <div class="form-group">
+                        <label>Numéro du compte marchand :</label>
+                        <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px; text-align: center; font-size: 1.2rem; font-weight: bold; color: var(--primary);">
+                            +509 42 52 3261
+                        </div>
+                        <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">
+                            Veuillez transférer exactement <strong>250 Gourdes</strong> à ce numéro (Abonnement mensuel)
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Votre numéro de transaction (ID)</label>
+                        <input type="text" id="transactionId" placeholder="Entrez l'ID de transaction" required>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" onclick="verifyPayment()">
+                        Vérifier le paiement
+                    </button>
+                </div>
+
+                <div class="security-badge">
+                    <span>🛡️</span>
+                    <span>Paiement sécurisé - Vérification OTP requise</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section OTP -->
+        <section id="otp" class="section hidden">
+            <div class="card animate-fade-in" style="max-width: 400px; text-align: center;">
+                <h2>Vérification OTP</h2>
+                <p style="color: #6b7280; margin-bottom: 1.5rem;">
+                    Un code de vérification a été envoyé à votre numéro. Veuillez l'entrer ci-dessous.
+                </p>
+                
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" onkeyup="moveToNext(this, 0)" class="otp-digit">
+                    <input type="text" maxlength="1" onkeyup="moveToNext(this, 1)" class="otp-digit">
+                    <input type="text" maxlength="1" onkeyup="moveToNext(this, 2)" class="otp-digit">
+                    <input type="text" maxlength="1" onkeyup="moveToNext(this, 3)" class="otp-digit">
+                    <input type="text" maxlength="1" onkeyup="moveToNext(this, 4)" class="otp-digit">
+                    <input type="text" maxlength="1" onkeyup="moveToNext(this, 5)" class="otp-digit">
+                </div>
+
+                <p style="color: #6b7280; font-size: 0.875rem; margin: 1rem 0;">
+                    Code à usage unique : <span id="generatedOtp" style="font-weight: bold; color: var(--primary);"></span>
+                </p>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="verifyOtp()">
+                    Vérifier le code
+                </button>
+
+                <p style="margin-top: 1rem; font-size: 0.875rem;">
+                    <a href="#" onclick="resendOtp()" style="color: var(--primary);">Renvoyer le code</a>
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Tableau de Bord Utilisateur -->
+        <section id="dashboard" class="section hidden">
+            <div class="dashboard">
+                <aside class="sidebar">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;" id="userAvatar">
+                            U
+                        </div>
+                        <h3 style="margin-top: 1rem; color: var(--dark);" id="userNameDisplay">Utilisateur</h3>
+
+                        <p style="color: #6b7280; font-size: 0.875rem;" id="userEmailDisplay">email@exemple.com</p>
+                        <span class="status-badge status-active" style="margin-top: 0.5rem; display: inline-block;">Premium AI</span>
+                    </div>
+                    
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" onclick="showDashboardTab('myCourses')">📚 Mes Cours</a></li>
+                        <li><a href="#" onclick="showDashboardTab('aiSearch')">🤖 Recherche IA</a></li>
+                        <li><a href="#" onclick="showDashboardTab('progress')">📊 Progression</a></li>
+                        <li><a href="#" onclick="showDashboardTab('certificates')">🏆 Certificats</a></li>
+                        <li><a href="#" onclick="showDashboardTab('profile')">⚙️ Profil</a></li>
+                    </ul>
+                </aside>
+
+                <div class="dashboard-content">
+                    <div id="myCoursesTab">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Mes Cours IA Recommandés</h2>
+                        <div id="userCoursesGrid" class="course-grid">
+                            <!-- Cours de l'utilisateur -->
+                        </div>
+                    </div>
+
+                    <div id="aiSearchTab" class="hidden">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Recherche Intelligente</h2>
+                        <div class="ai-search-container" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="search-box">
+                                <input type="text" class="search-input" id="dashboardSearchInput" 
+                                       placeholder="Que voulez-vous apprendre aujourd'hui ?"
+                                       onkeypress="if(event.key==='Enter') performDashboardSearch()">
+                                <button class="search-btn" onclick="performDashboardSearch()">🔍</button>
+                            </div>
+                        </div>
+                        <div id="dashboardResults" style="margin-top: 2rem;"></div>
+                    </div>
+
+                    <div id="progressTab" class="hidden">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Ma Progression</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3 id="lessonsCompleted">0</h3>
+                                <p>Leçons complétées</p>
+                            </div>
+                            <div class="stat-card" style="background: linear-gradient(135deg, var(--secondary), #db2777);">
+                                <h3 id="learningTime">0h</h3>
+                                <p>Temps d'apprentissage</p>
+                            </div>
+                            <div class="stat-card" style="background: linear-gradient(135deg, var(--success), #059669);">
+                                <h3 id="certificatesCount">0</h3>
+                                <p>Certificats obtenus</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="certificatesTab" class="hidden">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Mes Certificats</h2>
+                        <p style="color: #6b7280;">Complétez vos cours pour obtenir des certificats.</p>
+
+                    </div>
+
+                    <div id="profileTab" class="hidden">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Mon Profil</h2>
+                        <form onsubmit="updateProfile(event)">
+                            <div class="form-group">
+                                <label>Nom</label>
+                                <input type="text" id="profileName" value="Utilisateur">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmail" value="user@example.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panneau Administrateur -->
+        <section id="admin" class="section hidden">
+            <div class="admin-header">
+                <h2>Panel Administrateur - Tague Connaissance</h2>
+                <button class="btn btn-danger" onclick="logout()">Déconnexion</button>
+            </div>
+            
+            <div class="container" style="margin-top: 2rem;">
+                <div class="dashboard-content">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--dark);">Gestion des Abonnements et Paiements</h3>
+                    
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="stat-card">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Utilisateurs Total</p>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, var(--success), #059669);">
+                            <h3 id="activeUsers">0</h3>
+                            <p>Abonnements Actifs</p>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, var(--warning), #d97706);">
+                            <h3 id="pendingPayments">0</h3>
+                            <p>Paiements en Attente</p>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, var(--secondary), #db2777);">
+                            <h3 id="monthlyRevenue">0 Gdes</h3>
+                            <p>Revenus Mensuels</p>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 1rem; color: var(--dark);">Liste des Transactions</h4>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Utilisateur</th>
+
+                                <th>Montant</th>
+                                <th>Type</th>
+                                <th>Méthode</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <!-- Rempli dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Video Player -->
+    <div id="videoModal" class="modal-overlay hidden" onclick="closeVideoModal(event)">
+        <div class="modal video-modal">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 id="videoTitle">Lecture du cours</h3>
+                <button onclick="closeVideoModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+            </div>
+            <div class="video-container" id="videoContainer">
+                <!-- iframe injected here -->
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: #f3f4f6; border-radius: 8px;">
+
+                <p id="videoDescription" style="color: #6b7280; font-size: 0.9rem;"></p>
+                <div style="margin-top: 0.5rem; display: flex; gap: 1rem; font-size: 0.875rem; color: #6b7280;">
+                    <span id="videoChannel"></span>
+                    <span id="videoDuration"></span>
+                    <span id="videoViews"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Opération réussie</span>
+
+    </div>
+
+    <script src="Tague Con.js"></script>
+</body>
+</html>
